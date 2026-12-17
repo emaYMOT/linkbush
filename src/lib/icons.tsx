@@ -38,11 +38,12 @@ const WhatsApp = ({ size, ...p }: IconProps) => (
   </svg>
 )
 
-// La nota de TikTok completa, en contorno: con solo el trazo de la nota se veía flaca al lado de los demás.
-// Trazo tomado de Tabler Icons (brand-tiktok, licencia MIT).
+// La nota de TikTok, más grande y con trazo más grueso que los demás: con el trazo normal se veía flaca
+// al lado de Instagram y WhatsApp, que llenan más el cuadro.
 const TikTok = ({ size, ...p }: IconProps) => (
-  <svg {...stroke(size, p)}>
-    <path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z" />
+  <svg {...stroke(size, { strokeWidth: 3, ...p })}>
+    <path d="M13.2 3.25v12.5a4 4 0 1 1-4-4" />
+    <path d="M13.2 3.25c.45 2.9 2.6 5 5.6 5.2" />
   </svg>
 )
 
