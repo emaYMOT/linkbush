@@ -20,11 +20,14 @@ create table if not exists public.sites (
   seo_title       text,
   seo_description text,
   fotos           jsonb not null default '[]',     -- galería del inicio: [{id, url, texto}] en orden
+  fotos_posicion  text not null default 'despues' check (fotos_posicion in ('antes', 'despues')),  -- respecto a los botones
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
 );
 -- Para bases creadas antes de la galería (este archivo se puede volver a ejecutar).
 alter table public.sites add column if not exists fotos jsonb not null default '[]';
+alter table public.sites add column if not exists fotos_posicion text not null default 'despues'
+  check (fotos_posicion in ('antes', 'despues'));
 
 create table if not exists public.links (
   id         uuid primary key default gen_random_uuid(),

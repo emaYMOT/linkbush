@@ -3,12 +3,13 @@ import toast from 'react-hot-toast'
 import { Field, TextArea, TextInput } from '../../components/Field'
 import ImageUpload from '../../components/ImageUpload'
 import { BarraGuardar, Card, PageTitle } from './AdminApp'
+import { Opciones } from './controles'
 import FotosInicio from './FotosInicio'
 import { useAdminSite } from './contexto'
 
 export default function ProfileEditor() {
   const { site, update } = useAdminSite()
-  const pick = () => ({ name: site.name, description: site.description, avatar_url: site.avatar_url, seo_title: site.seo_title ?? '', seo_description: site.seo_description ?? '', fotos: site.fotos })
+  const pick = () => ({ name: site.name, description: site.description, avatar_url: site.avatar_url, seo_title: site.seo_title ?? '', seo_description: site.seo_description ?? '', fotos: site.fotos, fotos_posicion: site.fotos_posicion })
   const [saved, setSaved] = useState(pick)
   const [draft, setDraft] = useState(saved)
   const [busy, setBusy] = useState(false)
@@ -54,8 +55,22 @@ export default function ProfileEditor() {
           </div>
         </Card>
 
-        <Card title="Fotos del inicio" description="Aparecen debajo de los botones. Si son varias, se pasan deslizando con el dedo, y al tocar una se ve en grande. Arrastra para cambiar el orden.">
-          <FotosInicio siteId={site.id} value={draft.fotos} onChange={(cambio) => setDraft((d) => ({ ...d, fotos: cambio(d.fotos) }))} />
+        <Card title="Fotos del inicio" description="Si son varias, se pasan deslizando con el dedo, y al tocar una se ve en grande. Arrastra para cambiar el orden.">
+          <div className="space-y-5">
+            <FotosInicio siteId={site.id} value={draft.fotos} onChange={(cambio) => setDraft((d) => ({ ...d, fotos: cambio(d.fotos) }))} />
+            {draft.fotos.length > 0 && (
+              <Opciones
+                legend="Dónde van"
+                columns={2}
+                value={draft.fotos_posicion}
+                onChange={(v) => set({ fotos_posicion: v })}
+                options={[
+                  { value: 'antes', label: 'Antes de los botones', hint: 'Lo primero que se ve, debajo de la descripción.' },
+                  { value: 'despues', label: 'Después de los botones', hint: 'Los botones quedan a la vista y las fotos debajo.' },
+                ]}
+              />
+            )}
+          </div>
         </Card>
 
         <Card title="En buscadores y pestañas" description="Lo que se ve en la pestaña del navegador y en Google. Si lo dejas vacío, se usan el nombre y la descripción.">

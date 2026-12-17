@@ -11,6 +11,15 @@ export default function Home() {
   const { site, theme, rutaCarta } = useSite()
   const { data: links, error } = useCached(`links:${site.id}`, async () => (await store.list('links', site.id)).filter((l) => l.is_active).sort(bySort))
   const { estilo, forma, sombra, tamano } = theme.botones
+  const hayFotos = site.fotos.length > 0
+  const fotosAntes = hayFotos && site.fotos_posicion === 'antes'
+  // Orden de la cascada de entrada: arriba la cabecera (0–2), luego fotos y botones en el orden en que se ven.
+  const primerBoton = fotosAntes ? 4 : 3
+  const galeria = (orden: number, margen: string) => (
+    <section className={`encender ${margen}`} style={{ ['--i' as string]: orden }} aria-label="Fotos">
+      <GaleriaInicio fotos={site.fotos} nombre={site.name} forma={forma} />
+    </section>
+  )
 
   return (
     <main className="relative flex min-h-dvh flex-col">
@@ -31,9 +40,11 @@ export default function Home() {
           )}
         </header>
 
+        {fotosAntes && galeria(3, 'mb-8')}
+
         <nav className="flex flex-col gap-3" aria-label="Enlaces">
           {links?.map((link, index) => {
-            const props = { className: 'boton encender', 'data-estilo': estilo, 'data-forma': forma, 'data-sombra': sombra, 'data-tamano': tamano, style: { ['--i' as string]: index + 3 } }
+            const props = { className: 'boton encender', 'data-estilo': estilo, 'data-forma': forma, 'data-sombra': sombra, 'data-tamano': tamano, style: { ['--i' as string]: index + primerBoton } }
             const content = (
               <>
                 <LinkIcon name={link.icon} size={22} className="icono" />
@@ -52,11 +63,7 @@ export default function Home() {
           })}
         </nav>
 
-        {site.fotos.length > 0 && (
-          <section className="encender mt-8" style={{ ['--i' as string]: (links?.length ?? 0) + 3 }} aria-label="Fotos">
-            <GaleriaInicio fotos={site.fotos} nombre={site.name} forma={forma} />
-          </section>
-        )}
+        {hayFotos && !fotosAntes && galeria((links?.length ?? 0) + 3, 'mt-8')}
       </div>
     </main>
   )

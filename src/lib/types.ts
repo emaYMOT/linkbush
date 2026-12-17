@@ -13,7 +13,8 @@ export interface Site {
   vocab: Vocab
   seo_title: string | null
   seo_description: string | null
-  fotos: FotoInicio[] // galería del inicio, debajo de los botones, en orden
+  fotos: FotoInicio[] // galería del inicio, en orden
+  fotos_posicion: PosicionFotos
   created_at: string
   updated_at: string
 }
@@ -24,6 +25,9 @@ export interface FotoInicio {
   url: string
   texto: string | null
 }
+
+/** Dónde va la galería del inicio respecto a los botones. */
+export type PosicionFotos = 'antes' | 'despues'
 
 export type Efecto = 'brasas' | 'luciernagas' | 'polvo' | 'bengalas' | 'burbujas' | 'destellos' | 'mar' | 'luces' | 'estrellas' | 'bokeh' | 'ninguno'
 export type EstiloBoton = 'vidrio' | 'solido' | 'borde' | 'degradado' | 'neon' | 'suave' | 'minimal' | 'relieve'

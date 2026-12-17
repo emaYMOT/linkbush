@@ -37,7 +37,7 @@ export async function crearPagina({ name, slug, tipo, plantilla, paleta }: { nam
   const vocab = structuredClone(VOCAB_PRESETS[tipo])
   const site = await store.createSite({
     slug, name, description: '', avatar_url: null, published: false,
-    theme: temaDePlantilla(plantilla, undefined, paleta), vocab, seo_title: null, seo_description: null, fotos: [],
+    theme: temaDePlantilla(plantilla, undefined, paleta), vocab, seo_title: null, seo_description: null, fotos: [], fotos_posicion: 'despues',
   })
   const botones: Pick<LinkButton, 'label' | 'type' | 'url' | 'icon'>[] = [
     { label: tipo === 'tienda' ? 'Nuestro Catálogo' : 'Nuestra Carta', type: 'menu', url: null, icon: iconoSeccion(tipo) },

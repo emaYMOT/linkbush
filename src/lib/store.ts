@@ -126,7 +126,9 @@ const now = () => new Date().toISOString()
  * y con su lista de fotos (las del modo demo guardadas antes de la galería no la tienen).
  */
 const completa = <T extends Site | null>(site: T): T =>
-  site ? { ...site, theme: completarTema(site.theme), fotos: Array.isArray(site.fotos) ? site.fotos : [] } : site
+  site
+    ? { ...site, theme: completarTema(site.theme), fotos: Array.isArray(site.fotos) ? site.fotos : [], fotos_posicion: site.fotos_posicion === 'antes' ? 'antes' : 'despues' }
+    : site
 
 // ---------------------------------------------------------------- Supabase
 
