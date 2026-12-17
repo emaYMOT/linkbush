@@ -2,6 +2,7 @@ import { Eye, Film, Link2, Trash2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
 import Avatar from '../../components/Avatar'
+import Toggle from '../../components/Toggle'
 import { TextInput } from '../../components/Field'
 import { EFECTOS, EfectoFondo } from '../../components/HeroBackground'
 import { iconoSeccion, LinkIcon } from '../../lib/icons'
@@ -245,8 +246,19 @@ export default function DesignEditor() {
               />
             </div>
             <div className="mt-4 divide-y divide-linea">
-              <ColorField label="Tinte del video" hint="Le da al video el tono de la página." value={draft.fondo.tinte} onChange={(v) => setFondo({ tinte: v })} />
-              <Rango label="Fuerza del tinte" value={draft.fondo.tinteFuerza} onChange={(v) => setFondo({ tinteFuerza: v })} />
+              <Toggle label="Tinte del video" description="Le da al video el tono de la página. Apágalo para ver los colores originales." checked={draft.fondo.tinteActivo} onChange={(v) => setFondo({ tinteActivo: v })} />
+              {draft.fondo.tinteActivo && (
+                <>
+                  <ColorField label="Color del tinte" value={draft.fondo.tinte} onChange={(v) => setFondo({ tinte: v })} />
+                  <Rango label="Fuerza del tinte" value={draft.fondo.tinteFuerza} onChange={(v) => setFondo({ tinteFuerza: v })} />
+                </>
+              )}
+              <Toggle
+                label="Sombra en los bordes"
+                description="Oscurece las orillas y la parte de abajo para que los textos se lean. Apágala para ver el video con su luz original; revisa que los botones se sigan leyendo."
+                checked={draft.fondo.sombraBordes}
+                onChange={(v) => setFondo({ sombraBordes: v })}
+              />
               <Rango label="Velo en el inicio" hint="Funde el video con el fondo para que los botones resalten." value={draft.fondo.oscurecerInicio} onChange={(v) => setFondo({ oscurecerInicio: v })} />
               <Rango label={`Velo en ${site.vocab.generoSeccion === 'f' ? 'la' : 'el'} ${site.vocab.seccion.toLowerCase()}`} hint="Más alto = productos y precios más fáciles de leer." value={draft.fondo.oscurecerCatalogo} onChange={(v) => setFondo({ oscurecerCatalogo: v })} />
             </div>

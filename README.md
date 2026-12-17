@@ -24,7 +24,7 @@ Una sola app para crear páginas de negocios: enlaces tipo Linktree, carta o cat
   - Letras para títulos, textos y precios (34 Google Fonts) y su grosor.
   - Video de fondo: se sube y crea su póster solo, o se pega un enlace.
   - 11 efectos de fondo animados: mar, luces, estrellas, aurora, brasas, bokeh, confeti, ondas, cuadrícula retro, degradado o ninguno.
-  - Tinte y velos del video.
+  - Tinte, velos y sombra de bordes del video (el tinte y la sombra se pueden apagar para ver el video con su luz y colores originales).
   - Botones del inicio:
     - 8 estilos: vidrio, sólido, borde, degradado, neón, suave, minimal, relieve.
     - 5 formas, 5 sombras y 3 tamaños.

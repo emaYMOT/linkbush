@@ -17,7 +17,8 @@ export function completarTema(t: Theme): Theme {
   const { poster: _poster, ...fondo } = t.fondo as Theme['fondo'] & { poster?: unknown }
   return {
     ...t,
-    fondo: { ...fondo, efecto: EFECTOS_VALIDOS.includes(fondo.efecto) ? fondo.efecto : 'brasas' },
+    // Tinte y sombra de bordes se volvieron opcionales después: antes siempre estaban.
+    fondo: { ...fondo, tinteActivo: fondo.tinteActivo ?? true, sombraBordes: fondo.sombraBordes ?? true, efecto: EFECTOS_VALIDOS.includes(fondo.efecto) ? fondo.efecto : 'brasas' },
     // Los grosores de textos y precios llegaron después: antes eran fijos en 400 y 500.
     fuentes: { ...t.fuentes, pesoTextos: t.fuentes.pesoTextos ?? 400, pesoPrecios: t.fuentes.pesoPrecios ?? 500 },
     botones: { ...POR_DEFECTO.botones, ...t.botones },

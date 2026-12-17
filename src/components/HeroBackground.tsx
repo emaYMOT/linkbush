@@ -14,13 +14,18 @@ export default function HeroBackground({ theme, dim = false }: { theme: Theme; d
       <EfectoFondo tipo={f.efecto} />
       {f.video && <Video key={f.video} src={f.video} />}
       {/* Tinte sobre el video (multiplica: oscurece con el color elegido). */}
-      <div className="absolute inset-0 mix-blend-multiply" style={{ background: f.tinte, opacity: f.tinteFuerza / 100 }} />
+      {f.tinteActivo && <div className="absolute inset-0 mix-blend-multiply" style={{ background: f.tinte, opacity: f.tinteFuerza / 100 }} />}
       {/* Velo para que el texto no compita con el video. */}
       <div className="absolute inset-0 bg-noche" style={{ opacity: f.oscurecerInicio / 100 }} />
-      {/* Viñeta: los bordes se hunden en el fondo y la luz queda arriba a la derecha. */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_78%_10%,transparent_0%,color-mix(in_oklab,var(--color-noche)_45%,transparent)_55%,color-mix(in_oklab,var(--color-noche)_85%,transparent)_100%)]" />
-      {/* Abajo, donde va el texto, se oscurece del todo para que se lea. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-noche/35 via-50% to-noche/75" />
+      {/* Sombra de bordes (se puede apagar en el panel para ver el video con su luz original): */}
+      {f.sombraBordes && (
+        <>
+          {/* Viñeta: los bordes se hunden en el fondo y la luz queda arriba a la derecha. */}
+          <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_78%_10%,transparent_0%,color-mix(in_oklab,var(--color-noche)_45%,transparent)_55%,color-mix(in_oklab,var(--color-noche)_85%,transparent)_100%)]" />
+          {/* Abajo, donde va el texto, se oscurece del todo para que se lea. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-noche/35 via-50% to-noche/75" />
+        </>
+      )}
       {/* En la carta, una capa más para leer productos y precios; se funde al cambiar de página. */}
       <div className="absolute inset-0 bg-noche transition-opacity duration-700 ease-out" style={{ opacity: dim ? f.oscurecerCatalogo / 100 : 0 }} />
     </div>

@@ -64,6 +64,8 @@ export interface Theme {
     efecto: Efecto // se ve mientras carga el video o si no hay video
     tinte: string
     tinteFuerza: number // 0–100
+    tinteActivo: boolean // false = el video sin tinte (se guarda el color y la fuerza por si se vuelve a prender)
+    sombraBordes: boolean // viñeta y degradado de abajo, para que el texto se lea sobre el video
     oscurecerInicio: number // 0–100
     oscurecerCatalogo: number // 0–100
   }

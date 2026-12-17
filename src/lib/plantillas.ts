@@ -205,7 +205,14 @@ export function temaDePlantilla(id: string, actual?: Theme, paleta?: string): Th
     paleta: actual ? (actual.paleta ?? null) : t.id,
     colores: actual ? { ...actual.colores } : { ...t.colores },
     fuentes: e.fuentes,
-    fondo: { ...e.fondo, tinte: actual ? actual.fondo.tinte : t.tinte, video: actual?.fondo.video ?? null },
+    fondo: {
+      ...e.fondo,
+      tinte: actual ? actual.fondo.tinte : t.tinte,
+      video: actual?.fondo.video ?? null,
+      // Como el video, son decisiones sobre el video de la página: cambiar de plantilla no las toca.
+      tinteActivo: actual?.fondo.tinteActivo ?? true,
+      sombraBordes: actual?.fondo.sombraBordes ?? true,
+    },
     botones: e.botones,
     avatar: e.avatar,
   }
