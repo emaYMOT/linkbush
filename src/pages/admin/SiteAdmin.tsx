@@ -75,7 +75,7 @@ export default function SiteAdmin() {
       const saved = await store.updateSite(site!.id, patch)
       setSites((list) => list.map((s) => (s.id === saved.id ? saved : s)))
       // Foto de perfil, video o póster reemplazados: los anteriores se borran de Storage.
-      if ('avatar_url' in patch || 'theme' in patch) limpiarEnSegundoPlano(site!.id)
+      if ('avatar_url' in patch || 'theme' in patch || 'fotos' in patch) limpiarEnSegundoPlano(site!.id)
       return saved
     } catch (e) {
       toast.error((e as Error).message)

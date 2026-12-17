@@ -13,8 +13,16 @@ export interface Site {
   vocab: Vocab
   seo_title: string | null
   seo_description: string | null
+  fotos: FotoInicio[] // galería del inicio, debajo de los botones, en orden
   created_at: string
   updated_at: string
+}
+
+/** Una foto de la galería del inicio. `texto` describe la foto (lectores de pantalla y pie en la vista ampliada). */
+export interface FotoInicio {
+  id: string
+  url: string
+  texto: string | null
 }
 
 export type Efecto = 'brasas' | 'luciernagas' | 'polvo' | 'bengalas' | 'burbujas' | 'destellos' | 'mar' | 'luces' | 'estrellas' | 'bokeh' | 'ninguno'

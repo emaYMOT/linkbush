@@ -16,7 +16,7 @@ export type RowOf<C extends Collection> = C extends 'links'
         ? Subcategory
         : MenuItem
 
-export type ImageFolder = 'avatar' | 'items' | 'categories'
+export type ImageFolder = 'avatar' | 'items' | 'categories' | 'fotos'
 export type NewSite = Omit<Site, 'id' | 'created_at' | 'updated_at'>
 
 const MAX_SIDE: Record<ImageFolder, [number, number]> = {
@@ -24,6 +24,7 @@ const MAX_SIDE: Record<ImageFolder, [number, number]> = {
   avatar: [600, 400],
   items: [1200, 800],
   categories: [1600, 1000],
+  fotos: [1600, 900],
 }
 
 /** Máximo que acepta el almacenamiento (igual que en schema.sql). */
@@ -120,8 +121,12 @@ async function jpgCompartir(file: File): Promise<File> {
 
 const now = () => new Date().toISOString()
 
-/** Toda página leída sale con su diseño completo (las guardadas antes no traen las opciones nuevas). */
-const completa = <T extends Site | null>(site: T): T => (site ? { ...site, theme: completarTema(site.theme) } : site)
+/**
+ * Toda página leída sale con su diseño completo (las guardadas antes no traen las opciones nuevas)
+ * y con su lista de fotos (las del modo demo guardadas antes de la galería no la tienen).
+ */
+const completa = <T extends Site | null>(site: T): T =>
+  site ? { ...site, theme: completarTema(site.theme), fotos: Array.isArray(site.fotos) ? site.fotos : [] } : site
 
 // ---------------------------------------------------------------- Supabase
 
@@ -269,7 +274,7 @@ function supabaseStore(client: SupabaseClient): DataStore {
       const bucket = client.storage.from('media')
       const out: StoredFile[] = []
       // 'poster' ya no se usa: se sigue listando para que la limpieza borre los que quedaron.
-      for (const folder of ['avatar', 'items', 'categories', 'poster', 'video']) {
+      for (const folder of ['avatar', 'items', 'categories', 'fotos', 'poster', 'video']) {
         const { data, error } = await bucket.list(`${siteId}/${folder}`, { limit: 1000 })
         fail(error)
         // Las carpetas vienen sin id; solo interesan los archivos.

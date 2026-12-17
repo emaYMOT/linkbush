@@ -19,9 +19,12 @@ create table if not exists public.sites (
   vocab           jsonb not null default '{}',     -- "Carta"/"plato" o "Catálogo"/"producto", unidades…
   seo_title       text,
   seo_description text,
+  fotos           jsonb not null default '[]',     -- galería del inicio: [{id, url, texto}] en orden
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
 );
+-- Para bases creadas antes de la galería (este archivo se puede volver a ejecutar).
+alter table public.sites add column if not exists fotos jsonb not null default '[]';
 
 create table if not exists public.links (
   id         uuid primary key default gen_random_uuid(),

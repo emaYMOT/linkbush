@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Avatar from '../components/Avatar'
+import GaleriaInicio from '../components/GaleriaInicio'
 import { bySort } from '../lib/format'
 import { LinkIcon } from '../lib/icons'
 import { useSite } from '../lib/sitio'
@@ -50,6 +51,12 @@ export default function Home() {
             )
           })}
         </nav>
+
+        {site.fotos.length > 0 && (
+          <section className="encender mt-8" style={{ ['--i' as string]: (links?.length ?? 0) + 3 }} aria-label="Fotos">
+            <GaleriaInicio fotos={site.fotos} nombre={site.name} forma={forma} />
+          </section>
+        )}
       </div>
     </main>
   )

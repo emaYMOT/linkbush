@@ -3,11 +3,12 @@ import toast from 'react-hot-toast'
 import { Field, TextArea, TextInput } from '../../components/Field'
 import ImageUpload from '../../components/ImageUpload'
 import { BarraGuardar, Card, PageTitle } from './AdminApp'
+import FotosInicio from './FotosInicio'
 import { useAdminSite } from './contexto'
 
 export default function ProfileEditor() {
   const { site, update } = useAdminSite()
-  const pick = () => ({ name: site.name, description: site.description, avatar_url: site.avatar_url, seo_title: site.seo_title ?? '', seo_description: site.seo_description ?? '' })
+  const pick = () => ({ name: site.name, description: site.description, avatar_url: site.avatar_url, seo_title: site.seo_title ?? '', seo_description: site.seo_description ?? '', fotos: site.fotos })
   const [saved, setSaved] = useState(pick)
   const [draft, setDraft] = useState(saved)
   const [busy, setBusy] = useState(false)
@@ -35,7 +36,7 @@ export default function ProfileEditor() {
 
   return (
     <>
-      <PageTitle title="Perfil" description="La foto, el nombre y el texto que aparecen arriba de los botones." />
+      <PageTitle title="Perfil" description="La foto, el nombre y el texto que aparecen arriba de los botones, y las fotos que van debajo." />
 
       <div className="space-y-5">
         <Card>
@@ -51,6 +52,10 @@ export default function ProfileEditor() {
               <TextArea rows={4} value={draft.description} onChange={(e) => set({ description: e.target.value })} maxLength={280} />
             </Field>
           </div>
+        </Card>
+
+        <Card title="Fotos del inicio" description="Aparecen debajo de los botones. Si son varias, se pasan deslizando con el dedo, y al tocar una se ve en grande. Arrastra para cambiar el orden.">
+          <FotosInicio siteId={site.id} value={draft.fotos} onChange={(cambio) => setDraft((d) => ({ ...d, fotos: cambio(d.fotos) }))} />
         </Card>
 
         <Card title="En buscadores y pestañas" description="Lo que se ve en la pestaña del navegador y en Google. Si lo dejas vacío, se usan el nombre y la descripción.">
