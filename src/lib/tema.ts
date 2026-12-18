@@ -4,10 +4,16 @@ import type { Theme } from './types'
 /** Opciones que llegaron después: una página guardada antes no las trae y toma estas. */
 const POR_DEFECTO: Pick<Theme, 'botones' | 'avatar'> = {
   botones: { estilo: 'vidrio', forma: 'pildora', difuminado: 47, sombra: 'marcada', tamano: 'normal' },
-  avatar: { aro: 'fino', forma: 'circulo', ocultarNombre: false, tamano: 100, brillo: 'ninguno' },
+  avatar: { aro: 'fino', forma: 'circulo', ocultarNombre: false, tamano: 100, brillo: 'ninguno', reflejo: false },
 }
 
 const EFECTOS_VALIDOS: Theme['fondo']['efecto'][] = ['brasas', 'luciernagas', 'polvo', 'bengalas', 'burbujas', 'destellos', 'mar', 'luces', 'estrellas', 'bokeh', 'ninguno']
+
+/** "reflejo" fue primero un brillo más; ahora es un interruptor aparte que se combina con los brillos. */
+function avatarCompleto(a: Partial<Theme['avatar']>): Theme['avatar'] {
+  const avatar = { ...POR_DEFECTO.avatar, ...a }
+  return (avatar.brillo as string) === 'reflejo' ? { ...avatar, brillo: 'ninguno', reflejo: true } : avatar
+}
 
 /**
  * Completa un diseño guardado con las opciones que le falten. Los efectos que ya no existen pasan a brasas,
@@ -22,7 +28,7 @@ export function completarTema(t: Theme): Theme {
     // Los grosores de textos y precios llegaron después: antes eran fijos en 400 y 500.
     fuentes: { ...t.fuentes, pesoTextos: t.fuentes.pesoTextos ?? 400, pesoPrecios: t.fuentes.pesoPrecios ?? 500 },
     botones: { ...POR_DEFECTO.botones, ...t.botones },
-    avatar: { ...POR_DEFECTO.avatar, ...t.avatar },
+    avatar: avatarCompleto(t.avatar),
   }
 }
 

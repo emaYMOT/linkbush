@@ -65,7 +65,6 @@ const BRILLOS: { value: BrilloLogo; label: string; hint: string }[] = [
   { value: 'ninguno', label: 'Sin brillo', hint: 'Solo una sombra suave' },
   { value: 'resplandor', label: 'Resplandor', hint: 'Luz fija alrededor' },
   { value: 'pulso', label: 'Latido', hint: 'La luz sube y baja' },
-  { value: 'reflejo', label: 'Reflejo', hint: 'Un destello lo cruza' },
 ]
 
 const AROS: { value: AroAvatar; label: string }[] = [
@@ -356,7 +355,7 @@ export default function DesignEditor() {
               {draft.avatar.forma === 'libre' && (
                 <Opciones
                   legend="Brillo"
-                  columns={2}
+                  columns={3}
                   value={draft.avatar.brillo}
                   onChange={(v) => setAvatar({ brillo: v })}
                   options={BRILLOS.map((b) => ({
@@ -368,6 +367,9 @@ export default function DesignEditor() {
                     ),
                   }))}
                 />
+              )}
+              {draft.avatar.forma === 'libre' && (
+                <Toggle label="Reflejo" description="Un destello cruza el logo cada pocos segundos. Se combina con cualquier brillo." checked={draft.avatar.reflejo} onChange={(v) => setAvatar({ reflejo: v })} />
               )}
               {draft.avatar.forma !== 'libre' && (
                 <Opciones

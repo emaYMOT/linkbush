@@ -220,6 +220,7 @@ export function temaDePlantilla(id: string, actual?: Theme, paleta?: string): Th
       ocultarNombre: actual?.avatar.ocultarNombre ?? false,
       tamano: actual?.avatar.tamano ?? 100,
       brillo: actual?.avatar.brillo ?? 'ninguno',
+      reflejo: actual?.avatar.reflejo ?? false,
     },
   }
 }

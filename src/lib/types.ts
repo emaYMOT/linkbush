@@ -36,8 +36,8 @@ export type SombraBoton = 'ninguna' | 'suave' | 'marcada' | 'flotante' | 'brillo
 export type TamanoBoton = 'compacto' | 'normal' | 'grande'
 export type AroAvatar = 'ninguno' | 'fino' | 'doble' | 'brillo' | 'halo' | 'fuego' | 'resplandor' | 'degradado' | 'historia' | 'giratorio' | 'pulso' | 'punteado'
 /** `libre`: la imagen tal cual (un logo con fondo transparente), sin recorte ni aro. */
-/** Efecto del logo libre: resplandor fijo, resplandor que late o un reflejo de luz que lo cruza. */
-export type BrilloLogo = 'ninguno' | 'resplandor' | 'pulso' | 'reflejo'
+/** Luz alrededor del logo libre: fija o que late. El reflejo va aparte porque se combina con cualquiera. */
+export type BrilloLogo = 'ninguno' | 'resplandor' | 'pulso'
 
 export type FormaAvatar = 'circulo' | 'redondeado' | 'libre'
 
@@ -86,6 +86,7 @@ export interface Theme {
     ocultarNombre: boolean // cuando el logo ya lo dice
     tamano: number // % del tamaño normal en el inicio (50–160)
     brillo: BrilloLogo // solo con forma "libre" (en las otras está el aro)
+    reflejo: boolean // destello que cruza el logo libre de vez en cuando
   }
 }
 

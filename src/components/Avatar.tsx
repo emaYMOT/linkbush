@@ -11,7 +11,7 @@ export default function Avatar({ src, name, size = 104, avatar }: { src: string 
       // El ancho máximo va sin porcentajes: con "100%" el contenedor y la imagen se medían el uno al otro y no coincidían.
       <div className="avatar-libre" data-brillo={avatar.brillo} style={{ ['--logo' as string]: `url("${src}")` }}>
         <img src={src} alt={name} style={{ maxWidth: `min(${Math.round(size * 2.6)}px, calc(100vw - 2.5rem))`, maxHeight: Math.round(size * 1.45) }} />
-        {avatar.brillo === 'reflejo' && <span className="avatar-reflejo" aria-hidden />}
+        {avatar.reflejo && <span className="avatar-reflejo" aria-hidden />}
       </div>
     )
   }
