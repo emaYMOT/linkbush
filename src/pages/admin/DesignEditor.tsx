@@ -10,7 +10,7 @@ import { Button, ConfirmDialog } from '../../components/Modal'
 import { cargarHoja, fuente, NOMBRE_PESO, pesoCercano, pilaDe, urlFuentes } from '../../lib/fuentes'
 import { conTemaColor, PLANTILLAS, temaDePlantilla } from '../../lib/plantillas'
 import { store, VIDEO_MAX_MB } from '../../lib/store'
-import type { AroAvatar, EstiloBoton, FormaBoton, SombraBoton, Theme } from '../../lib/types'
+import type { AroAvatar, BrilloLogo, EstiloBoton, FormaBoton, SombraBoton, Theme } from '../../lib/types'
 import { normalizeUrl } from '../../lib/format'
 import type { MensajeVistaPrevia } from '../SiteLayout'
 import { BarraGuardar, Card, PageTitle } from './AdminApp'
@@ -61,6 +61,13 @@ const SOMBRAS: { value: SombraBoton; label: string }[] = [
   { value: 'flotante', label: 'Flotante' },
   { value: 'brillo', label: 'Brillo' },
 ]
+const BRILLOS: { value: BrilloLogo; label: string; hint: string }[] = [
+  { value: 'ninguno', label: 'Sin brillo', hint: 'Solo una sombra suave' },
+  { value: 'resplandor', label: 'Resplandor', hint: 'Luz fija alrededor' },
+  { value: 'pulso', label: 'Latido', hint: 'La luz sube y baja' },
+  { value: 'reflejo', label: 'Reflejo', hint: 'Un destello lo cruza' },
+]
+
 const AROS: { value: AroAvatar; label: string }[] = [
   { value: 'ninguno', label: 'Sin aro' },
   { value: 'fino', label: 'Fino' },
@@ -345,6 +352,23 @@ export default function DesignEditor() {
                   { value: 'libre', label: 'Logo libre', hint: 'Tal cual, sin recorte ni aro. Para un logo con fondo transparente (PNG).' },
                 ]}
               />
+              <Rango label="Tamaño" hint="Qué tan grande se ve en el inicio. 100% es el tamaño normal." min={50} max={160} value={draft.avatar.tamano} onChange={(v) => setAvatar({ tamano: v })} />
+              {draft.avatar.forma === 'libre' && (
+                <Opciones
+                  legend="Brillo"
+                  columns={2}
+                  value={draft.avatar.brillo}
+                  onChange={(v) => setAvatar({ brillo: v })}
+                  options={BRILLOS.map((b) => ({
+                    ...b,
+                    preview: (
+                      <Lienzo theme={draft} className="muestra-viva mb-2 grid place-items-center rounded-xl px-3 py-5">
+                        <Avatar src={site.avatar_url} name={site.name} size={40} avatar={{ ...draft.avatar, brillo: b.value }} />
+                      </Lienzo>
+                    ),
+                  }))}
+                />
+              )}
               {draft.avatar.forma !== 'libre' && (
                 <Opciones
                   legend="Aro"

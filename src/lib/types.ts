@@ -36,6 +36,9 @@ export type SombraBoton = 'ninguna' | 'suave' | 'marcada' | 'flotante' | 'brillo
 export type TamanoBoton = 'compacto' | 'normal' | 'grande'
 export type AroAvatar = 'ninguno' | 'fino' | 'doble' | 'brillo' | 'halo' | 'fuego' | 'resplandor' | 'degradado' | 'historia' | 'giratorio' | 'pulso' | 'punteado'
 /** `libre`: la imagen tal cual (un logo con fondo transparente), sin recorte ni aro. */
+/** Efecto del logo libre: resplandor fijo, resplandor que late o un reflejo de luz que lo cruza. */
+export type BrilloLogo = 'ninguno' | 'resplandor' | 'pulso' | 'reflejo'
+
 export type FormaAvatar = 'circulo' | 'redondeado' | 'libre'
 
 /** Diseño de una página: se aplica como variables CSS al abrirla. */
@@ -77,7 +80,13 @@ export interface Theme {
     sombra: SombraBoton
     tamano: TamanoBoton
   }
-  avatar: { aro: AroAvatar; forma: FormaAvatar; ocultarNombre: boolean } // ocultarNombre: cuando el logo ya lo dice
+  avatar: {
+    aro: AroAvatar
+    forma: FormaAvatar
+    ocultarNombre: boolean // cuando el logo ya lo dice
+    tamano: number // % del tamaño normal en el inicio (50–160)
+    brillo: BrilloLogo // solo con forma "libre" (en las otras está el aro)
+  }
 }
 
 /** Cómo se llaman las cosas en cada negocio ("Carta"/"plato" o "Catálogo"/"producto"). */

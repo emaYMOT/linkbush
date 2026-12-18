@@ -123,8 +123,30 @@ html[data-ruta=admin] { scroll-padding-top: 9.5rem; }
 }
 .avatar { position: relative; flex-shrink: 0; border-radius: 9999px; }
 /* Logo libre: sin aro ni fondo; una sombra suave lo despega del video sin dibujarle un borde. */
-.avatar-libre { flex-shrink: 0; max-width: 100%; }
-.avatar-libre img { filter: drop-shadow(0 6px 16px rgb(0 0 0 / .45)); }
+.avatar-libre { position: relative; display: inline-grid; flex-shrink: 0; isolation: isolate; }
+.avatar-libre > * { grid-area: 1 / 1; }
+.avatar-libre img { display: block; width: auto; height: auto; filter: drop-shadow(0 6px 16px rgb(0 0 0 / .45)); }
+/* Brillos: siguen la silueta del logo (drop-shadow), no un rectángulo, y toman el color de acento. */
+.avatar-libre[data-brillo=resplandor] img {
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--color-cobre) 70%, transparent)) drop-shadow(0 0 22px color-mix(in oklab, var(--color-cobre) 45%, transparent));
+}
+.avatar-libre[data-brillo=pulso] img { animation: brillo-logo 3.2s ease-in-out infinite; }
+@keyframes brillo-logo {
+  0%, 100% { filter: drop-shadow(0 0 2px color-mix(in oklab, var(--color-cobre) 35%, transparent)) drop-shadow(0 6px 16px rgb(0 0 0 / .4)); }
+  50% { filter: drop-shadow(0 0 9px color-mix(in oklab, var(--color-cobre) 85%, transparent)) drop-shadow(0 0 28px color-mix(in oklab, var(--color-cobre) 55%, transparent)); }
+}
+/* Reflejo: una franja de luz que cruza el logo y descansa; la máscara con el mismo logo la deja solo sobre el dibujo. */
+.avatar-reflejo {
+  position: relative; overflow: hidden; pointer-events: none; mix-blend-mode: overlay;
+  -webkit-mask: var(--logo) center / 100% 100% no-repeat; mask: var(--logo) center / 100% 100% no-repeat;
+}
+.avatar-reflejo::before {
+  content: ''; position: absolute; top: -10%; bottom: -10%; left: 0; width: 30%;
+  /* En modo overlay solo aclara lo que tiene color: el contorno oscuro del logo no se ilumina como un fantasma. */
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .95), transparent);
+  transform: translateX(-130%) skewX(-18deg); animation: reflejo 5s cubic-bezier(.45, 0, .25, 1) 1.2s infinite;
+}
+@keyframes reflejo { 0% { transform: translateX(-130%) skewX(-18deg); } 40%, 100% { transform: translateX(400%) skewX(-18deg); } }
 .avatar[data-forma=redondeado] { border-radius: 28%; }
 .avatar-foto { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; background: var(--color-noche-2); }
 .avatar::before, .avatar::after { content: ''; position: absolute; border-radius: inherit; pointer-events: none; }
@@ -587,6 +609,8 @@ html[data-ruta=admin] { scroll-padding-top: 9.5rem; }
   .encender, .luz, .burbuja, .rayos, .respirar, .neblina, .luciernaga, .cielo-gira, .columna, .columna > i, .bokeh, .fugaz,
   .capa, .capa > i, .foco, .destello-fuente, .reflector,
   .avatar::before, .avatar::after { animation: none; }
+  .avatar-libre img { animation: none; }
+  .avatar-reflejo { display: none; }
   .centella { transform: scale(.7); opacity: .8; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   html { scroll-behavior: auto; }

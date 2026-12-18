@@ -214,7 +214,12 @@ export function temaDePlantilla(id: string, actual?: Theme, paleta?: string): Th
       sombraBordes: actual?.fondo.sombraBordes ?? true,
     },
     botones: e.botones,
-    // Ocultar el nombre depende del logo de la página, no del estilo: se conserva.
-    avatar: { ...e.avatar, ocultarNombre: actual?.avatar.ocultarNombre ?? false },
+    // Nombre oculto, tamaño y brillo dependen del logo de la página, no del estilo: se conservan.
+    avatar: {
+      ...e.avatar,
+      ocultarNombre: actual?.avatar.ocultarNombre ?? false,
+      tamano: actual?.avatar.tamano ?? 100,
+      brillo: actual?.avatar.brillo ?? 'ninguno',
+    },
   }
 }

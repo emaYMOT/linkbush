@@ -7,8 +7,11 @@ export default function Avatar({ src, name, size = 104, avatar }: { src: string 
   // porque un logo ancho se ve mucho más grande que una foto redonda.
   if (avatar.forma === 'libre' && src) {
     return (
-      <div className="avatar-libre grid place-items-center" style={{ width: size * 2.6, height: size * 1.45 }}>
-        <img src={src} alt={name} className="max-h-full max-w-full object-contain" />
+      // Imagen y reflejo comparten la misma celda: el reflejo (enmascarado con el mismo logo) mide justo lo que la imagen.
+      // El ancho máximo va sin porcentajes: con "100%" el contenedor y la imagen se medían el uno al otro y no coincidían.
+      <div className="avatar-libre" data-brillo={avatar.brillo} style={{ ['--logo' as string]: `url("${src}")` }}>
+        <img src={src} alt={name} style={{ maxWidth: `min(${Math.round(size * 2.6)}px, calc(100vw - 2.5rem))`, maxHeight: Math.round(size * 1.45) }} />
+        {avatar.brillo === 'reflejo' && <span className="avatar-reflejo" aria-hidden />}
       </div>
     )
   }

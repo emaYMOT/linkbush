@@ -4,7 +4,7 @@ import type { Theme } from './types'
 /** Opciones que llegaron después: una página guardada antes no las trae y toma estas. */
 const POR_DEFECTO: Pick<Theme, 'botones' | 'avatar'> = {
   botones: { estilo: 'vidrio', forma: 'pildora', difuminado: 47, sombra: 'marcada', tamano: 'normal' },
-  avatar: { aro: 'fino', forma: 'circulo', ocultarNombre: false },
+  avatar: { aro: 'fino', forma: 'circulo', ocultarNombre: false, tamano: 100, brillo: 'ninguno' },
 }
 
 const EFECTOS_VALIDOS: Theme['fondo']['efecto'][] = ['brasas', 'luciernagas', 'polvo', 'bengalas', 'burbujas', 'destellos', 'mar', 'luces', 'estrellas', 'bokeh', 'ninguno']

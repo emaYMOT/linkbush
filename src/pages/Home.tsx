@@ -28,7 +28,7 @@ export default function Home() {
 
         <header className="mb-8 flex flex-col items-center text-center">
           <div className="encender" style={{ ['--i' as string]: 0 }}>
-            <Avatar src={site.avatar_url} name={site.name} avatar={theme.avatar} />
+            <Avatar src={site.avatar_url} name={site.name} size={Math.round((104 * theme.avatar.tamano) / 100)} avatar={theme.avatar} />
           </div>
           {/* Oculto a la vista cuando el logo ya dice el nombre, pero sigue para lectores de pantalla y buscadores. */}
           <h1 className={theme.avatar.ocultarNombre ? 'sr-only' : 'encender sombra-texto mt-6 font-display text-[2.6rem] leading-[1.05] text-balance'} style={{ ['--i' as string]: 1 }}>

@@ -29,7 +29,7 @@ Una sola app para crear páginas de negocios: enlaces tipo Linktree, carta o cat
     - 8 estilos: vidrio, sólido, borde, degradado, neón, suave, minimal, relieve.
     - 5 formas, 5 sombras y 3 tamaños.
     - Difuminado interior ajustable.
-  - Foto de perfil: 9 aros (incluido «sin aro»), en círculo o cuadrada redondeada; o «Logo libre»: el logo completo, sin recorte ni aro (para un PNG con fondo transparente).
+  - Foto de perfil: 9 aros (incluido «sin aro»), en círculo o cuadrada redondeada; o «Logo libre»: el logo completo, sin recorte ni aro (para un PNG con fondo transparente), con 4 brillos (sin brillo, resplandor, latido y reflejo). Tamaño ajustable (50–160 %) y opción de ocultar el nombre.
 - Los botones tienen más de 70 íconos en grupos. El botón de la carta usa cubiertos y el del catálogo, un libro.
 - **Ajustes**:
   - Dirección y publicar / borrador.

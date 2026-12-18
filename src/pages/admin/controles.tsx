@@ -88,7 +88,7 @@ export function Opciones<T extends string | number>({ legend, value, onChange, o
 }
 
 /** Deslizador de 0 a 100 con el valor a la vista. */
-export function Rango({ label, hint, value, onChange }: { label: string; hint?: string; value: number; onChange: (value: number) => void }) {
+export function Rango({ label, hint, value, onChange, min = 0, max = 100, step = 5 }: { label: string; hint?: string; value: number; onChange: (value: number) => void; min?: number; max?: number; step?: number }) {
   const id = useId()
   return (
     <div className="py-2">
@@ -97,7 +97,7 @@ export function Rango({ label, hint, value, onChange }: { label: string; hint?: 
         <span className="text-sm text-gris tabular-nums">{value}%</span>
       </div>
       {hint && <p className="text-sm text-gris">{hint}</p>}
-      <input id={id} type="range" min={0} max={100} step={5} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-2 h-11 w-full accent-[var(--color-resalte)]" />
+      <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-2 h-11 w-full accent-[var(--color-resalte)]" />
     </div>
   )
 }
