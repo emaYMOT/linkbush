@@ -46,7 +46,10 @@ export default function Muestra({ theme, titulo, compacta, avatar, className = '
       style={{ background: `radial-gradient(90% 60% at 85% 0%, ${c.acento}55, transparent 70%), ${c.fondo}`, color: c.texto }}
     >
       {/* Como en la página real: la foto arriba, luego el nombre y los botones. */}
-      {!compacta && (
+      {!compacta && avatar && theme.avatar.forma === 'libre' && (
+        <img src={avatar} alt="" className="mb-2 h-11 max-w-[70%] object-contain drop-shadow-[0_3px_6px_rgb(0_0_0/.4)]" />
+      )}
+      {!compacta && !(avatar && theme.avatar.forma === 'libre') && (
         <span
           className="mb-2 grid size-11 shrink-0 place-items-center overflow-hidden text-[0.95rem]"
           style={{ borderRadius: theme.avatar.forma === 'redondeado' ? '28%' : '9999px', background: c.fondo2, boxShadow: theme.avatar.aro === 'ninguno' ? undefined : `0 0 0 2px ${c.fondo}, 0 0 0 3.5px ${c.acento}, 0 0 18px ${c.acento}66`, fontFamily: pilaDe(theme.fuentes.titulos) }}

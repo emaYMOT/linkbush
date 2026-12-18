@@ -21,7 +21,8 @@ export type NewSite = Omit<Site, 'id' | 'created_at' | 'updated_at'>
 
 const MAX_SIDE: Record<ImageFolder, [number, number]> = {
   // [Supabase, modo demo]: el demo guarda en el navegador, así que va más liviano.
-  avatar: [600, 400],
+  // La foto de perfil puede ser un logo ancho que se ve grande (forma "Logo libre"): necesita más resolución.
+  avatar: [1000, 500],
   items: [1200, 800],
   categories: [1600, 1000],
   fotos: [1600, 900],
@@ -98,13 +99,16 @@ async function compressMiniatura(file: File): Promise<File> {
 }
 
 /**
- * Foto para compartir (WhatsApp, Instagram…): cuadrada, recortada al centro, de hasta 600 px y en JPG,
- * porque WhatsApp no siempre muestra WebP. La usa functions/[[path]].js.
+ * Foto para compartir (WhatsApp, Instagram…): cuadrada, de hasta 600 px y en JPG, porque WhatsApp no siempre
+ * muestra WebP. La usa functions/[[path]].js. Una foto casi cuadrada se recorta al centro; una alargada (un logo)
+ * va completa sobre blanco, porque recortada perdería los bordes.
  */
 async function jpgCompartir(file: File): Promise<File> {
   const bmp = await createImageBitmap(file)
   const lado = Math.min(bmp.width, bmp.height)
-  const final = Math.min(600, lado)
+  const largo = Math.max(bmp.width, bmp.height)
+  const alargada = largo / lado > 1.3
+  const final = Math.min(600, alargada ? largo : lado)
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = final
   const ctx = canvas.getContext('2d')
@@ -112,7 +116,15 @@ async function jpgCompartir(file: File): Promise<File> {
   // Fondo blanco: un logo PNG con transparencia no queda negro en JPG.
   ctx.fillStyle = '#fff'
   ctx.fillRect(0, 0, final, final)
-  ctx.drawImage(bmp, (bmp.width - lado) / 2, (bmp.height - lado) / 2, lado, lado, 0, 0, final, final)
+  if (alargada) {
+    // Completa y centrada, con un margen para que no toque los bordes de la vista previa.
+    const escala = (final * 0.9) / largo
+    const w = bmp.width * escala
+    const h = bmp.height * escala
+    ctx.drawImage(bmp, (final - w) / 2, (final - h) / 2, w, h)
+  } else {
+    ctx.drawImage(bmp, (bmp.width - lado) / 2, (bmp.height - lado) / 2, lado, lado, 0, 0, final, final)
+  }
   bmp.close()
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.82))
   if (!blob) throw new Error('No se pudo crear el JPG')

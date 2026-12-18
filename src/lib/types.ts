@@ -35,7 +35,8 @@ export type FormaBoton = 'pildora' | 'redondeado' | 'suave' | 'recto' | 'hoja'
 export type SombraBoton = 'ninguna' | 'suave' | 'marcada' | 'flotante' | 'brillo'
 export type TamanoBoton = 'compacto' | 'normal' | 'grande'
 export type AroAvatar = 'ninguno' | 'fino' | 'doble' | 'brillo' | 'halo' | 'fuego' | 'resplandor' | 'degradado' | 'historia' | 'giratorio' | 'pulso' | 'punteado'
-export type FormaAvatar = 'circulo' | 'redondeado'
+/** `libre`: la imagen tal cual (un logo con fondo transparente), sin recorte ni aro. */
+export type FormaAvatar = 'circulo' | 'redondeado' | 'libre'
 
 /** Diseño de una página: se aplica como variables CSS al abrirla. */
 export interface Theme {

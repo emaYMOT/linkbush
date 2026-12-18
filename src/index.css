@@ -122,6 +122,9 @@ html[data-ruta=admin] { scroll-padding-top: 9.5rem; }
   inherits: false;
 }
 .avatar { position: relative; flex-shrink: 0; border-radius: 9999px; }
+/* Logo libre: sin aro ni fondo; una sombra suave lo despega del video sin dibujarle un borde. */
+.avatar-libre { flex-shrink: 0; max-width: 100%; }
+.avatar-libre img { filter: drop-shadow(0 6px 16px rgb(0 0 0 / .45)); }
 .avatar[data-forma=redondeado] { border-radius: 28%; }
 .avatar-foto { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; background: var(--color-noche-2); }
 .avatar::before, .avatar::after { content: ''; position: absolute; border-radius: inherit; pointer-events: none; }

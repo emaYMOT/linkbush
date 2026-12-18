@@ -335,29 +335,32 @@ export default function DesignEditor() {
           <Card id="foto" title="Foto de perfil">
             <div className="space-y-5">
               <Opciones
-                legend="Aro"
-                columns={3}
-                value={draft.avatar.aro}
-                onChange={(v) => setAvatar({ aro: v })}
-                options={AROS.map((a) => ({
-                  ...a,
-                  preview: (
-                    <Lienzo theme={draft} className="muestra-viva mb-2 grid place-items-center rounded-xl py-5">
-                      <Avatar src={site.avatar_url} name={site.name} size={64} avatar={{ ...draft.avatar, aro: a.value }} />
-                    </Lienzo>
-                  ),
-                }))}
-              />
-              <Opciones
                 legend="Forma de la foto"
-                columns={2}
+                columns={3}
                 value={draft.avatar.forma}
                 onChange={(v) => setAvatar({ forma: v })}
                 options={[
                   { value: 'circulo', label: 'Círculo' },
                   { value: 'redondeado', label: 'Cuadrada redondeada' },
+                  { value: 'libre', label: 'Logo libre', hint: 'Tal cual, sin recorte ni aro. Para un logo con fondo transparente (PNG).' },
                 ]}
               />
+              {draft.avatar.forma !== 'libre' && (
+                <Opciones
+                  legend="Aro"
+                  columns={3}
+                  value={draft.avatar.aro}
+                  onChange={(v) => setAvatar({ aro: v })}
+                  options={AROS.map((a) => ({
+                    ...a,
+                    preview: (
+                      <Lienzo theme={draft} className="muestra-viva mb-2 grid place-items-center rounded-xl py-5">
+                        <Avatar src={site.avatar_url} name={site.name} size={64} avatar={{ ...draft.avatar, aro: a.value }} />
+                      </Lienzo>
+                    ),
+                  }))}
+                />
+              )}
             </div>
           </Card>
 
