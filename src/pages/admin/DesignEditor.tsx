@@ -361,6 +361,14 @@ export default function DesignEditor() {
                   }))}
                 />
               )}
+              <div className="border-t border-linea pt-2">
+                <Toggle
+                  label="Mostrar el nombre"
+                  description="Apágalo si el logo ya dice el nombre, para que no salga repetido debajo. Sigue sirviendo para buscadores."
+                  checked={!draft.avatar.ocultarNombre}
+                  onChange={(v) => setAvatar({ ocultarNombre: !v })}
+                />
+              </div>
             </div>
           </Card>
 

@@ -30,11 +30,12 @@ export default function Home() {
           <div className="encender" style={{ ['--i' as string]: 0 }}>
             <Avatar src={site.avatar_url} name={site.name} avatar={theme.avatar} />
           </div>
-          <h1 className="encender sombra-texto mt-6 font-display text-[2.6rem] leading-[1.05] text-balance" style={{ ['--i' as string]: 1 }}>
+          {/* Oculto a la vista cuando el logo ya dice el nombre, pero sigue para lectores de pantalla y buscadores. */}
+          <h1 className={theme.avatar.ocultarNombre ? 'sr-only' : 'encender sombra-texto mt-6 font-display text-[2.6rem] leading-[1.05] text-balance'} style={{ ['--i' as string]: 1 }}>
             {site.name}
           </h1>
           {site.description && (
-            <p className="encender sombra-texto-suave mt-4 max-w-[36ch] text-base leading-relaxed whitespace-pre-line text-cal/85 text-pretty" style={{ ['--i' as string]: 2 }}>
+            <p className={`encender sombra-texto-suave ${theme.avatar.ocultarNombre ? 'mt-6' : 'mt-4'} max-w-[36ch] text-base leading-relaxed whitespace-pre-line text-cal/85 text-pretty`} style={{ ['--i' as string]: 2 }}>
               {site.description}
             </p>
           )}

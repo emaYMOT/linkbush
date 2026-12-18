@@ -17,7 +17,7 @@ export interface Plantilla {
     fuentes: Theme['fuentes']
     fondo: Pick<Theme['fondo'], 'efecto' | 'tinteFuerza' | 'oscurecerInicio' | 'oscurecerCatalogo'>
     botones: Theme['botones']
-    avatar: Theme['avatar']
+    avatar: Pick<Theme['avatar'], 'aro' | 'forma'>
   }
 }
 
@@ -214,6 +214,7 @@ export function temaDePlantilla(id: string, actual?: Theme, paleta?: string): Th
       sombraBordes: actual?.fondo.sombraBordes ?? true,
     },
     botones: e.botones,
-    avatar: e.avatar,
+    // Ocultar el nombre depende del logo de la página, no del estilo: se conserva.
+    avatar: { ...e.avatar, ocultarNombre: actual?.avatar.ocultarNombre ?? false },
   }
 }

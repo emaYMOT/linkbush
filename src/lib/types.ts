@@ -77,7 +77,7 @@ export interface Theme {
     sombra: SombraBoton
     tamano: TamanoBoton
   }
-  avatar: { aro: AroAvatar; forma: FormaAvatar }
+  avatar: { aro: AroAvatar; forma: FormaAvatar; ocultarNombre: boolean } // ocultarNombre: cuando el logo ya lo dice
 }
 
 /** Cómo se llaman las cosas en cada negocio ("Carta"/"plato" o "Catálogo"/"producto"). */
